@@ -1,0 +1,552 @@
+Create a complete, production-ready website for **SkyOzark**, a premium architecture, interior design, renovation, and construction studio based in Chennai, India.
+
+## Technology
+
+Use:
+
+- Next.js 16 App Router
+- React 19
+- Strict TypeScript
+- Tailwind CSS
+- Lucide React
+- Next.js Image, Metadata, and dynamic-route APIs
+- No backend or database
+
+The project must pass:
+
+```bash
+npm run dev
+npm run lint
+npm run build
+```
+
+Do not leave placeholder routes, fake content, broken imports, broken links, or TypeScript errors.
+
+## Brand
+
+- Name: SkyOzark
+- Tagline: Designing Spaces That Inspire Living
+- Location: Chennai, India
+- Email: skyozark@gmail.com
+- Phone: +91 97915 40113
+- WhatsApp: https://wa.me/919791540113
+- Description: SkyOzark is an architecture, interior design, and construction studio dedicated to creating thoughtful spaces that combine modern design, timeless elegance, and functional living.
+
+Do not invent awards, employee biographies, client totals, project completion counts, or verified studio achievements. Clearly identify concept studies and clearly attribute any external reference information.
+
+## Visual Direction
+
+Create a sophisticated luxury architectural aesthetic with:
+
+- Obsidian and charcoal backgrounds
+- Warm bronze accents
+- Ivory headings and primary text
+- Stone secondary text
+- Playfair Display headings
+- DM Sans body typography
+- Large architectural photography
+- Restrained glassmorphism
+- Fine hairline borders
+- Subtle shadows
+- Editorial spacing
+- Premium but understated animations
+- Smooth scrolling
+- Visible keyboard focus states
+- Responsive layouts
+- Reduced-motion support
+- No horizontal overflow
+
+Palette:
+
+- Obsidian: #0a0a0a
+- Charcoal: #171717
+- Bronze: #d6b98c
+- Ivory: #f5f2eb
+- Stone: #c3bdb3
+- Ash: #a39c91
+
+## Required Routes
+
+- /
+- /about
+- /team
+- /services
+- /services/[slug]
+- /projects
+- /projects/[slug]
+- /process
+- /architecture
+- /interior-design
+- /journal
+- /journal/[slug]
+- /contact
+- custom /not-found page
+
+Navigation items:
+
+- Home
+- About
+- Team
+- Services
+- Projects
+- Process
+- Contacts
+
+All internal links must work and every route must have a meaningful page.
+
+## Home Page
+
+Create a full-height hero containing:
+
+- Fixed translucent floating header
+- SkyOzark wordmark
+- “Architecture & Living” label
+- Eyebrow: “Architecture · Construction”
+- Heading: “Designing Spaces That Inspire Living”
+- Supporting copy: “Modern architecture. Timeless elegance. Built for a better tomorrow.”
+- “Explore Projects” primary button
+- “Our Studio Story” secondary button
+- Three vertical glass credential cards
+- An expertise bar for:
+  - Architecture
+  - Interior Design
+  - Construction
+  - Renovation
+- Atmospheric dark background
+- Animated liquid droplets
+- Subtle radial glows
+- A premium architectural composition
+
+Below the hero, build:
+
+1. Studio introduction
+2. Studio principles
+3. Detailed expertise grid
+4. Featured projects
+5. Process preview
+6. Team preview
+7. Reference highlights
+8. Contact call-to-action
+9. Footer
+
+## About Page
+
+Create /about with:
+
+- Eyebrow: “The Practice”
+- Heading: “Spaces with a sense of belonging.”
+- Contemporary interior image
+- “One considered practice” section
+- “Design · Craft · Care” copy
+- Studio principles
+- “How We Work” cards
+- Links to services and contact
+
+## Team Page
+
+Create /team using premium cards for these studio capabilities:
+
+- Principal Architect
+- Interior Designer
+- Project Coordinator
+- Execution Specialist
+- Project Consultant
+
+Include role titles, concise descriptions, Lucide icons, and studio contributions. Do not invent named employees or unverified biographies.
+
+## Services Overview
+
+Create /services with data-driven cards for:
+
+- Architecture
+- Interior Design
+- Construction
+- Renovation
+- Architectural Design
+- Space Planning
+- Residential Interiors
+- Commercial Interiors
+- Budget Planning
+- Material Selection
+- Execution Coordination
+- Client Guidance
+- Urban Planning
+- Sustainable Design
+- Consultation
+
+Every card should contain an icon, title, description, local image, hover behavior, and link to /services/[slug].
+
+## Dynamic Service Pages
+
+For /services/[slug], generate a complete detail page for every service with:
+
+- Studio page frame
+- Breadcrumb-style back link
+- Eyebrow and title
+- Description
+- Large image
+- “What this service includes”
+- Related services
+- Project inquiry call-to-action
+- Unique metadata
+- generateStaticParams()
+- generateMetadata()
+- Custom handling for invalid slugs
+
+## Projects Page
+
+Create /projects with these clearly labeled concept studies:
+
+1. Architecture in the Landscape
+   - Category: Residential · Concept study
+   - Image: /images/arch-villa.jpg
+   - A calm contemporary residence shaped around its landscape
+
+2. A Study in Warmth
+   - Category: Interiors · Concept study
+   - Image: /images/interior-kitchen.jpg
+   - Warm materials, natural light, and considered everyday rituals
+
+3. Modern Workspaces
+   - Category: Architecture · Concept study
+   - Image: /images/arch-commercial.jpg
+   - A flexible contemporary workspace concept
+
+Each card must link to /projects/[slug]. Do not describe the concept studies as completed real-world projects.
+
+## Dynamic Project Pages
+
+Create /projects/[slug] with:
+
+- Back link to projects
+- Category
+- Large image
+- Title
+- Description
+- Design qualities
+- Project considerations
+- Related project navigation
+- Next and previous project links
+- Contact call-to-action
+- Unique metadata
+- generateStaticParams()
+- generateMetadata()
+- Not-found behavior for invalid slugs
+
+## Process Page
+
+Create /process with five sequential stages:
+
+1. Listen
+2. Interpret
+3. Develop
+4. Coordinate
+5. Complete
+
+Every stage needs a number, title, description, and visual connection to the next stage. End with links to services and contact.
+
+## Architecture Page
+
+Create /architecture with:
+
+- Architecture-focused headline
+- Context-led design overview
+- Supporting local image
+- Site planning
+- Building form
+- Spatial planning
+- Material intent
+- Sustainable considerations
+- Links to projects and contact
+
+## Interior Design Page
+
+Create /interior-design with:
+
+- Interior design-focused headline
+- Residential and commercial interior coverage
+- Space planning
+- Natural light
+- Material selection
+- Furniture and finish coordination
+- Everyday comfort
+- Links to projects and services
+
+## Journal
+
+Create /journal and /journal/[slug].
+
+Optionally include articles about:
+
+- Architecture and place
+- Material selection
+- Natural light
+- Designing for everyday life
+- Renovation considerations
+- Sustainable design
+
+Each article should have a slug, title, excerpt, category, publishing label, content blocks, related articles, unique metadata, and not-found handling.
+
+## Contact Page
+
+Create /contact with:
+
+- Heading: “Tell us what you're imagining.”
+- Email contact
+- Phone contact
+- WhatsApp contact
+- Chennai studio location card
+- Google Maps embed centered on Chennai
+- Exact-address disclaimer
+- Project inquiry form
+
+Form fields:
+
+- Name
+- Email
+- Phone
+- About your project
+
+Requirements:
+
+- Required field validation
+- Accessible labels
+- On submit, open the user's email application
+- Prepare subject and formatted email body
+- Send inquiries to skyozark@gmail.com
+- Do not send data to a backend
+- Do not store data on the website
+- Display the current delivery status accessibly
+- Include a privacy/delivery explanation
+
+## Header
+
+Create a fixed, translucent floating header with:
+
+- SkyOzark wordmark
+- “Architecture & Living” label
+- Circular menu button
+- Animated liquid-glass menu panel
+- Route icons
+- Active-route styling
+- aria-current="page"
+- aria-expanded
+- aria-controls
+- Escape-key dismissal
+- Outside-click dismissal
+- Closing animation before navigation
+- Browser-modified-link support
+- Reduced-motion support
+- Mobile-safe sizing
+
+The menu should mount when opening and remain during the closing animation instead of disappearing instantly.
+
+## Footer
+
+Include:
+
+- SkyOzark identity
+- Short studio description
+- Footer navigation
+- Email address
+- Phone number
+- Chennai location
+- Dynamic current-year copyright
+- Back-home link
+
+## Reusable Components
+
+Create reusable components for:
+
+- SiteHeader
+- SiteFooter
+- StudioPageFrame
+- HeroCanvasWrapper
+- LiquidAtmosphere
+- SpatialBackdrop
+- Reveal
+- MagneticButton
+- GlassTiltCard
+- ScrollParallax
+- FeaturedProjectsSection
+- HomeLandingSections
+- ProjectInquiryForm
+- PageHeader
+- assetPath
+- SEO metadata helpers
+
+Use React Server Components by default. Add “use client” only to components that require browser APIs or interaction.
+
+## Animation and Interaction
+
+Implement:
+
+- Scroll reveal transitions
+- Glass card tilt
+- Magnetic button behavior
+- Subtle parallax
+- Image zoom on hover
+- Floating droplet animation
+- Menu opening and closing transitions
+- Route-change animation cleanup
+- Active route states
+- Smooth scrolling
+- Reduced-motion fallbacks
+- No layout shifting or excessive motion
+
+## Imagery
+
+Use local assets:
+
+- /images/hero-horizon.jpg
+- /images/arch-villa.jpg
+- /images/arch-commercial.jpg
+- /images/interior-living.jpg
+- /images/interior-kitchen.jpg
+
+Use Next.js Image for every image.
+
+Include:
+
+- Meaningful alt text
+- Correct sizes attributes
+- Priority loading for above-the-fold imagery
+- Lazy loading for lower-page imagery
+- Stable aspect ratios
+- Local asset compatibility
+- Static subpath compatibility
+
+Create a reusable assetPath() helper for local or deployed subpath deployments.
+
+## Data Architecture
+
+Create src/lib/studio-data.ts containing typed exports for:
+
+- Studio information
+- Service pillars
+- Additional services
+- All services
+- Projects
+- Team roles
+- Principles
+- Process stages
+- Credentials
+- Portfolio overview
+- Reference highlights
+- Journal articles
+
+Use TypeScript interfaces and satisfies checks.
+
+Keep routes and components data-driven wherever practical.
+
+## SEO
+
+Implement:
+
+- Global metadata
+- Metadata title template
+- Open Graph metadata
+- Twitter metadata
+- Metadata base URL
+- Canonical URLs
+- Local fallback metadata image
+- Unique page titles and descriptions
+- generateMetadata() for dynamic routes
+- Structured JSON-LD where useful
+- robots.txt
+- sitemap.xml
+- Custom not-found.tsx
+- Meaningful 404 copy
+
+Use NEXT_PUBLIC_SITE_URL with a localhost fallback.
+
+## Accessibility
+
+Include:
+
+- Semantic landmarks
+- Logical heading hierarchy
+- Skip navigation support
+- Keyboard-accessible controls
+- Visible focus states
+- Reduced-motion support
+- Descriptive image alt text
+- Proper form labels
+- aria-current
+- aria-expanded
+- aria-controls
+- aria-live delivery feedback
+- Mobile touch targets of at least 44px
+
+## Responsive Behavior
+
+Support:
+
+- 320px mobile
+- Standard phones
+- Tablets
+- Laptops
+- Desktops
+- Large displays
+
+Ensure:
+
+- Readable mobile typography
+- No horizontal overflow
+- Mobile-safe navigation
+- Header does not overlap content
+- Images maintain aspect ratios
+- Cards collapse logically
+- Footer stacks appropriately
+- Touch targets remain usable
+
+## File Structure
+
+Preserve or recreate this structure:
+
+```text
+src/
+  app/
+    layout.tsx
+    globals.css
+    page.tsx
+    not-found.tsx
+    about/
+    architecture/
+    contact/
+    interior-design/
+    journal/
+      [slug]/
+    process/
+    projects/
+      [slug]/
+    services/
+      [slug]/
+    team/
+  components/
+  lib/
+public/
+  images/
+tailwind.config.js
+package.json
+tsconfig.json
+```
+
+## Final Quality Bar
+
+Before finishing:
+
+- Run npm run lint
+- Run npm run build
+- Verify direct visits to every dynamic route
+- Verify invalid slug handling
+- Verify all internal links
+- Verify every local image loads
+- Verify mobile and desktop layouts
+- Verify menu keyboard behavior
+- Verify form behavior
+- Verify metadata
+- Verify reduced-motion behavior
+- Verify no TypeScript or ESLint errors
+
+The final result should closely match the SkyOzark premium architecture-studio identity and information architecture, while remaining accurate, accessible, responsive, and fully functional.
