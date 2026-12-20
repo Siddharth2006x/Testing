@@ -3,11 +3,15 @@ import { ImageResponse } from "next/og";
 // Required by `output: "export"` — the card is rendered once at build time.
 export const dynamic = "force-static";
 
-export const alt = "Siddharth — AI & Machine Learning Engineer";
+export const alt = "Siddharth P — AI & Machine Learning Student. Beyond The Code.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Social share card, generated at build time — no external image asset. */
+/**
+ * Social share card, generated at build time — no external image asset.
+ * Obsidian ground, one warm golden light source, gold spent only on the mark
+ * and the headline, exactly as on the site itself.
+ */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -21,19 +25,20 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           padding: 72,
           background:
-            "linear-gradient(135deg, #02040b 0%, #071022 45%, #0a1730 100%)",
+            "linear-gradient(135deg, #050505 0%, #0b0906 46%, #151109 100%)",
           fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
             position: "absolute",
-            top: -180,
-            left: 120,
-            width: 700,
-            height: 700,
+            top: -200,
+            right: 40,
+            width: 720,
+            height: 720,
             borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(47,123,255,0.45), transparent 70%)",
+            background:
+              "radial-gradient(circle, rgba(217,169,40,0.42), transparent 70%)",
           }}
         />
 
@@ -46,9 +51,9 @@ export default function OpengraphImage() {
               width: 62,
               height: 62,
               borderRadius: 18,
-              border: "1px solid rgba(56,225,255,0.45)",
-              background: "linear-gradient(135deg, #2f7bff, #38e1ff)",
-              color: "#ffffff",
+              border: "1px solid rgba(248,215,122,0.6)",
+              background: "linear-gradient(135deg, #fbe7a4, #d9a928 62%, #a87f14)",
+              color: "#050505",
               fontSize: 34,
               fontWeight: 700,
             }}
@@ -59,46 +64,45 @@ export default function OpengraphImage() {
             style={{
               fontSize: 26,
               letterSpacing: 8,
-              color: "#8ea6c8",
+              color: "#999999",
               textTransform: "uppercase",
             }}
           >
-            Siddharth
+            Siddharth P
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 26,
+              fontSize: 24,
               letterSpacing: 10,
-              color: "#38e1ff",
+              color: "#d9a928",
               textTransform: "uppercase",
             }}
           >
-            AI &amp; ML Student
+            AI &amp; ML Student · Software Developer
           </div>
           <div
             style={{
-              fontSize: 86,
+              fontSize: 88,
               fontWeight: 700,
               lineHeight: 1.05,
               color: "#ffffff",
               letterSpacing: -2,
             }}
           >
-            Engineering Intelligence.
+            Beyond The Code.
           </div>
           <div
             style={{
-              fontSize: 86,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              color: "#79aeff",
-              letterSpacing: -2,
+              fontSize: 26,
+              lineHeight: 1.4,
+              color: "#999999",
             }}
           >
-            Building the Future.
+            Turning ideas into intelligent solutions through code, creativity and
+            technology.
           </div>
         </div>
 
@@ -107,10 +111,10 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             fontSize: 22,
-            color: "#8ea6c8",
+            color: "#999999",
           }}
         >
-          <span>Artificial Intelligence · Machine Learning · Software</span>
+          <span>Artificial Intelligence · Machine Learning · Automation</span>
           <span>Mettupalayam, Tamil Nadu</span>
         </div>
       </div>

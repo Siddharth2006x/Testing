@@ -27,6 +27,7 @@ export const achievements: Achievement[] = [
     kind: "certification",
     title: "IBM SkillsBuild — Certifications & Learning Tracks",
     issuer: "IBM SkillsBuild",
+    period: "August 2023",
     description:
       "Completed learning tracks and certifications across the following areas on the IBM SkillsBuild platform.",
     tags: ["Emerging Technologies", "Data Analytics", "Artificial Intelligence", "Cybersecurity"],

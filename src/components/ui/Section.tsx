@@ -24,7 +24,7 @@ export function Section({
       aria-label={label}
       aria-labelledby={labelledBy}
       className={cn(
-        "relative mx-auto w-full max-w-[80rem] scroll-mt-28 px-5 py-20 sm:px-8 md:py-28 lg:py-32",
+        "relative mx-auto w-full max-w-[86rem] scroll-mt-28 px-5 py-16 sm:px-6 md:py-24 lg:py-28",
         className,
       )}
     >

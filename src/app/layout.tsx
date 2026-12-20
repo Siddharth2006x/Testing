@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Inter,
+  JetBrains_Mono,
+  Space_Grotesk,
+} from "next/font/google";
 
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { Backdrop } from "@/components/ui/Backdrop";
 import { profile, socials } from "@/data/profile";
@@ -23,6 +30,18 @@ const spaceGrotesk = Space_Grotesk({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+/**
+ * High-contrast serif used for the cinematic display moments — the case-study
+ * titles, the journey heading and the large numerals. It is the one place in
+ * the system where type is allowed to feel engraved rather than engineered.
+ */
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -61,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#02040b",
+  themeColor: "#050505",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -107,7 +126,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${cormorant.variable}`}
     >
       <head>
         <script
@@ -125,13 +144,22 @@ export default function RootLayout({
 
         <a
           href="#main-content"
-          className="sr-only rounded-full bg-electric px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300]"
+          className="sr-only rounded-full bg-gold px-4 py-2 text-sm font-medium text-obsidian focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300]"
         >
           Skip to content
         </a>
 
         <Backdrop />
-        <AppProviders>{children}</AppProviders>
+
+        <AppProviders>
+          {/* The navigation and footer are part of the shell, so every route
+              shares one nav instance and the golden indicator never remounts. */}
+          <Navbar />
+          <main id="main-content" className="relative">
+            {children}
+          </main>
+          <Footer />
+        </AppProviders>
       </body>
     </html>
   );

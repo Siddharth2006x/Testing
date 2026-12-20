@@ -28,7 +28,13 @@ export const pointer: PointerState = {
   progress: 0,
 };
 
-const GLASS_SELECTOR = ".glass, .glass-strong, .glass-nav";
+/**
+ * Every material that paints the shared specular layer. Keeping the list here
+ * means a new panel material automatically receives the pointer-driven
+ * highlight without any component-level wiring.
+ */
+const GLASS_SELECTOR =
+  ".glass, .glass-strong, .glass-nav, .glass-crystal, .glass-frosted, .glass-liquid, .glass-smoked, .glass-metal";
 
 const state = {
   attached: false,

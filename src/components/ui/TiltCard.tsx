@@ -47,7 +47,7 @@ export function TiltCard({
         glareRef.current.style.opacity = "1";
         glareRef.current.style.background = `radial-gradient(420px circle at ${
           px * 100
-        }% ${py * 100}%, rgba(121,174,255,0.16), transparent 62%)`;
+        }% ${py * 100}%, rgba(255,233,178,0.18), transparent 62%)`;
       }
     },
     [intensity],

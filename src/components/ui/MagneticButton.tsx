@@ -1,11 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useRef, type MouseEvent, type ReactNode } from "react";
 
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { cn, prefersReducedMotion } from "@/lib/utils";
 
-type Variant = "primary" | "glass" | "ghost";
+/**
+ * The three button tiers from the design system:
+ *
+ *   primary    metallic golden glass — the one unambiguous call to action
+ *   secondary  transparent smoked glass with a subtle golden border
+ *   tertiary   minimal text with an animated golden underline
+ *
+ * Gold is spent here on purpose: these are the elements the visitor is meant
+ * to act on, so they are the only places a full gold fill is allowed.
+ */
+type Variant = "primary" | "secondary" | "tertiary";
 
 type Props = {
   children: ReactNode;
@@ -18,39 +29,40 @@ type Props = {
   iconPosition?: "left" | "right";
   className?: string;
   external?: boolean;
+  download?: boolean;
   disabled?: boolean;
   ariaLabel?: string;
   /** Magnetic travel in pixels. 0 disables the effect. */
   strength?: number;
 };
 
-/**
- * Buttons are pieces of glass too: a translucent body, a specular highlight
- * along the lit edge, an inner shadow for thickness and a slow sheen sweep.
- */
 const variants: Record<Variant, string> = {
   primary: cn(
-    "sheen-sweep text-white",
-    "border border-white/25",
-    "bg-[linear-gradient(142deg,rgba(72,146,255,0.92)_0%,rgba(47,123,255,0.82)_42%,rgba(56,225,255,0.62)_100%)]",
-    "backdrop-blur-xl",
-    "shadow-[inset_0_1px_0_rgba(255,255,255,0.48),inset_0_-10px_22px_-12px_rgba(2,16,48,0.9),0_18px_46px_-18px_rgba(47,123,255,0.9)]",
-    "hover:border-white/40",
-    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.58),inset_0_-10px_22px_-12px_rgba(2,16,48,0.85),0_24px_64px_-18px_rgba(56,225,255,0.75)]",
+    "sheen-sweep text-obsidian font-semibold",
+    "border border-gold-light/70",
+    "bg-[linear-gradient(142deg,#fbe7a4_0%,#f8d77a_22%,#d9a928_58%,#a87f14_100%)]",
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.72),inset_0_-10px_22px_-12px_rgba(74,52,4,0.72),0_16px_40px_-18px_rgba(217,169,40,0.85)]",
+    "hover:border-gold-light",
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.85),inset_0_-10px_22px_-12px_rgba(74,52,4,0.6),0_22px_56px_-16px_rgba(255,201,74,0.9)]",
   ),
-  glass: cn(
-    "glass glass-hover text-white/92",
+  secondary: cn(
+    "glass-smoked glass-hover text-fg/92",
     "hover:text-white",
   ),
-  ghost: cn(
-    "text-muted border border-transparent",
-    "hover:text-white hover:border-white/12 hover:bg-white/[0.05]",
+  tertiary: cn(
+    "gold-underline rounded-none border-transparent bg-transparent px-1 text-muted",
+    "hover:text-gold-light",
   ),
 };
 
 const sizes = {
   md: "h-11 px-5 text-[0.86rem] gap-2",
   lg: "h-12 px-6 text-[0.92rem] gap-2.5 sm:h-[3.4rem] sm:px-7",
+};
+
+const tertiarySizes = {
+  md: "h-8 px-1 text-[0.86rem] gap-2",
+  lg: "h-10 px-1 text-[0.92rem] gap-2.5",
 };
 
 const iconSizes = {
@@ -73,6 +85,7 @@ export function MagneticButton({
   iconPosition = "right",
   className,
   external = false,
+  download = false,
   disabled = false,
   ariaLabel,
   strength = 7,
@@ -127,11 +140,14 @@ export function MagneticButton({
     </>
   );
 
+  const isTertiary = variant === "tertiary";
+
   const sharedClass = cn(
-    "group/btn relative inline-flex items-center justify-center overflow-hidden rounded-full font-medium",
+    "group/btn relative inline-flex items-center justify-center overflow-hidden font-medium",
+    isTertiary ? "rounded-sm" : "rounded-full",
     "transition-[border-color,color,box-shadow,transform] duration-300 will-change-transform",
-    "hover:-translate-y-0.5 active:translate-y-0",
-    sizes[size],
+    !isTertiary && "hover:-translate-y-0.5 active:translate-y-0",
+    isTertiary ? tertiarySizes[size] : sizes[size],
     variants[variant],
     disabled && "pointer-events-none opacity-50",
     className,
@@ -148,6 +164,28 @@ export function MagneticButton({
   );
 
   if (href) {
+    /*
+      Internal routes go through `next/link` so the router owns the base path
+      and the trailing slash. A bare anchor would drop the repository prefix on
+      a GitHub Pages deployment and land on a 404.
+    */
+    if (!external && href.startsWith("/")) {
+      return (
+        <Link
+          ref={rootRef as React.RefObject<HTMLAnchorElement>}
+          href={href}
+          aria-label={ariaLabel}
+          onMouseMove={handleMove}
+          onMouseLeave={handleLeave}
+          download={download || undefined}
+          className={sharedClass}
+          onClick={onClick}
+        >
+          {inner}
+        </Link>
+      );
+    }
+
     return (
       <a
         ref={rootRef as React.RefObject<HTMLAnchorElement>}
@@ -157,6 +195,7 @@ export function MagneticButton({
         onMouseLeave={handleLeave}
         target={external ? "_blank" : undefined}
         rel={external ? "noreferrer noopener" : undefined}
+        download={download || undefined}
         className={sharedClass}
         onClick={onClick}
       >

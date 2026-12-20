@@ -1,16 +1,23 @@
+import type { TechLogoName } from "@/components/ui/TechLogo";
+
+export type SkillItem = {
+  name: string;
+  /** Hand-authored mark from `ui/TechLogo`. */
+  logo: TechLogoName;
+};
+
 export type SkillCategory = {
   id: string;
   title: string;
   description: string;
   icon: string;
-  /** Rendered as an animated 3D accent colour in the skills scene. */
-  accent: "electric" | "cyan" | "mint" | "violet";
-  items: string[];
+  items: SkillItem[];
 };
 
 /**
- * Only verified skills are listed. No proficiency percentages or ratings are
- * shown because none were provided.
+ * Only verified skills are listed. There are deliberately no proficiency
+ * percentages or star ratings — none were supplied, and inventing them would
+ * misrepresent ability.
  */
 export const skillCategories: SkillCategory[] = [
   {
@@ -18,21 +25,12 @@ export const skillCategories: SkillCategory[] = [
     title: "Programming Languages",
     description: "Core languages used for problem solving and application development.",
     icon: "code",
-    accent: "electric",
-    items: ["Python", "C", "C++", "Java", "JavaScript"],
-  },
-  {
-    id: "ai-ml",
-    title: "AI & Machine Learning",
-    description: "Academic and self-directed study in intelligent systems.",
-    icon: "brain",
-    accent: "cyan",
     items: [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Data Analytics",
-      "Intelligent Automation",
-      "Large Language Model concepts",
+      { name: "C", logo: "c" },
+      { name: "C++", logo: "cpp" },
+      { name: "Java", logo: "java" },
+      { name: "Python", logo: "python" },
+      { name: "JavaScript", logo: "javascript" },
     ],
   },
   {
@@ -40,13 +38,23 @@ export const skillCategories: SkillCategory[] = [
     title: "Web Development",
     description: "Building interfaces and modern React-based applications.",
     icon: "layout",
-    accent: "mint",
     items: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "React fundamentals",
-      "Next.js fundamentals",
+      { name: "HTML5", logo: "html5" },
+      { name: "CSS3", logo: "css3" },
+      { name: "JavaScript", logo: "javascript" },
+      { name: "React", logo: "react" },
+    ],
+  },
+  {
+    id: "ai-ml",
+    title: "Artificial Intelligence",
+    description: "Academic and self-directed study in intelligent systems.",
+    icon: "brain",
+    items: [
+      { name: "Machine Learning", logo: "machinelearning" },
+      { name: "AI", logo: "ai" },
+      { name: "Data Analytics", logo: "dataanalytics" },
+      { name: "AI Automation", logo: "automation" },
     ],
   },
   {
@@ -54,43 +62,47 @@ export const skillCategories: SkillCategory[] = [
     title: "Database Technologies",
     description: "Storing, querying and syncing application data.",
     icon: "database",
-    accent: "violet",
-    items: ["MySQL", "Firebase"],
+    items: [
+      { name: "MySQL", logo: "mysql" },
+      { name: "Firebase", logo: "firebase" },
+      { name: "SQL", logo: "sql" },
+    ],
   },
   {
     id: "tools",
     title: "Development Tools",
     description: "Day-to-day tooling for building and shipping code.",
     icon: "wrench",
-    accent: "electric",
     items: [
-      "Git",
-      "GitHub",
-      "Visual Studio Code",
-      "Android Studio",
-      "Arduino IDE",
+      { name: "Git", logo: "git" },
+      { name: "GitHub", logo: "github" },
+      { name: "VS Code", logo: "vscode" },
+      { name: "Android Studio", logo: "androidstudio" },
     ],
   },
   {
     id: "hardware",
-    title: "Hardware & Embedded Systems",
+    title: "Hardware & Embedded",
     description: "Prototyping physical computing projects.",
     icon: "cpu",
-    accent: "cyan",
-    items: ["Arduino", "ESP32"],
-  },
-  {
-    id: "interests",
-    title: "Other Technical Interests",
-    description: "Areas of active exploration and study.",
-    icon: "compass",
-    accent: "mint",
     items: [
-      "Robotics",
-      "Network Security",
-      "Ethical Hacking fundamentals",
-      "AI Agents",
-      "Software Automation",
+      { name: "Arduino", logo: "arduino" },
+      { name: "ESP32", logo: "esp32" },
     ],
   },
 ];
+
+/** Areas of active exploration — listed honestly as interests, not as skills. */
+export const exploringAreas: { id: string; label: string; icon: string }[] = [
+  { id: "robotics", label: "Robotics", icon: "cpu" },
+  { id: "network-security", label: "Network Security", icon: "shield" },
+  { id: "ethical-hacking", label: "Ethical Hacking fundamentals", icon: "terminal" },
+  { id: "ai-agents", label: "AI Agents", icon: "bot" },
+  { id: "llms", label: "Large Language Model concepts", icon: "message" },
+  { id: "nextjs", label: "Next.js fundamentals", icon: "layers" },
+  { id: "software-automation", label: "Software Automation", icon: "workflow" },
+  { id: "arduino-ide", label: "Arduino IDE", icon: "wrench" },
+];
+
+export const skillsNote =
+  "Every entry above reflects study, coursework or hands-on project work. No proficiency scores are published because none have been formally assessed.";

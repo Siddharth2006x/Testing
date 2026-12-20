@@ -2,7 +2,7 @@
  * Central, editable personal data.
  *
  * NOTHING in this file is invented. Fields that were not supplied are left
- * empty on purpose and the UI hides the related element instead of faking it.
+ * empty on purpose and the UI states that plainly instead of faking it.
  */
 
 export type Profile = {
@@ -10,14 +10,21 @@ export type Profile = {
   displayName: string;
   professionalTitle: string;
   secondaryTitle: string;
+  /** The line shown under the name on the hero. */
+  roles: string[];
   specialisation: string;
   location: string;
-  tagline: string;
+  /** The brand statement that anchors the whole site. */
+  brandStatement: string;
+  brandSupport: string;
   identity: string;
   availability: string;
-  /** Set your professional address, e.g. "hello@yourdomain.com". Empty = hidden. */
+  /** Published professional address. */
   email: string;
-  /** Put your CV at /public/cv.pdf and set "/cv.pdf" here to reveal the download button. */
+  /**
+   * A published CV file. Empty on purpose — no PDF has been supplied, and the
+   * resume page offers a genuine print-to-PDF export instead of a dead link.
+   */
   cvUrl: string;
   hero: {
     eyebrow: string;
@@ -40,22 +47,29 @@ export const profile: Profile = {
   displayName: "Siddharth",
   professionalTitle: "AI & ML Student",
   secondaryTitle: "Software Developer",
+  roles: [
+    "AI & Machine Learning Student",
+    "Software Developer",
+    "AI Automation Enthusiast",
+  ],
   specialisation: "Artificial Intelligence & Machine Learning",
   location: "Mettupalayam, Coimbatore, Tamil Nadu, India",
-  tagline: "Engineering Intelligence. Building the Future.",
-  identity: "AI Engineer & Technology Enthusiast",
+  brandStatement: "Beyond The Code.",
+  brandSupport:
+    "Turning ideas into intelligent solutions through code, creativity and technology.",
+  identity: "AI & ML Student | Software Developer | AI Automation Enthusiast",
   availability: "Open to internships, collaborations and learning opportunities",
-  email: "",
+  email: "siddharth2006x@gmail.com",
   cvUrl: "",
 
   hero: {
-    eyebrow: "AI & ML Student",
-    heading: "Siddharth",
+    eyebrow: "Welcome to my world",
+    heading: "Hi, I'm Siddharth P.",
     subheading: "AI & Machine Learning Student",
     description:
-      "I'm passionate about building intelligent systems, developing innovative software solutions, and exploring the future of Artificial Intelligence and technology.",
-    primaryCta: { label: "Explore My Projects", href: "#projects" },
-    secondaryCta: { label: "Let's Connect", href: "#contact" },
+      "Turning ideas into intelligent solutions through code, creativity and technology.",
+    primaryCta: { label: "Explore My Work", href: "/projects" },
+    secondaryCta: { label: "Download Resume", href: "/resume" },
   },
 
   about: {
@@ -97,8 +111,16 @@ export const profile: Profile = {
     "To become an accomplished AI and Machine Learning Engineer by developing intelligent applications, advanced automation systems and innovative software products. I aim to combine engineering knowledge, creativity and emerging technologies to solve real-world problems and build impactful technology solutions.",
 };
 
+/** What I am working towards — shown on the About page. */
+export const ambitionStatement = {
+  title: "Aspiring AI Entrepreneur",
+  body: "The long-term goal is not just to write software but to build products around it — intelligent systems that understand natural language, reason about a problem, automate the work around it and meet people where they already are.",
+};
+
+export type SocialId = "github" | "linkedin" | "instagram" | "leetcode" | "mail";
+
 export type SocialLink = {
-  id: "github" | "linkedin" | "leetcode" | "mail";
+  id: SocialId;
   label: string;
   handle: string;
   href: string;
@@ -118,6 +140,12 @@ export const socials: SocialLink[] = [
     href: "https://www.linkedin.com/in/siddharth-p-14386a2a5/",
   },
   {
+    id: "instagram",
+    label: "Instagram",
+    handle: "siddharth2006x",
+    href: "https://www.instagram.com/siddharth2006x/",
+  },
+  {
     id: "leetcode",
     label: "LeetCode",
     handle: "Siddusiddharth",
@@ -125,8 +153,11 @@ export const socials: SocialLink[] = [
   },
 ];
 
+/** Socials that carry a platform mark; email is handled separately. */
+export const markSocials = socials.filter((social) => social.id !== "mail");
+
 export const footer = {
   identity: "AI & ML Student | Software Developer | AI Automation Enthusiast",
-  tagline: "Engineering Intelligence. Building the Future.",
+  brandStatement: "Beyond The Code.",
   note: "Designed with curiosity. Built with technology.",
 };

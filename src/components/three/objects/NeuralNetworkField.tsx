@@ -33,7 +33,7 @@ export function NeuralNetworkField({
   outerRadius = 10,
   linkDistance = 2.4,
   maxLinks = 260,
-  color = "#5b9dff",
+  color = "#D9A928",
   nodeSize = 0.075,
   linkOpacity = 0.22,
   flatten = 0.65,

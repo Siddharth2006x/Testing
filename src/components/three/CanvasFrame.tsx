@@ -5,7 +5,8 @@ import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 
 import { SceneFallback } from "@/components/three/SceneFallback";
-import { cn, useWebGLSupport, type QualityTier } from "@/lib/utils";
+import { useWebGLSupport } from "@/lib/hooks";
+import { cn, type QualityTier } from "@/lib/utils";
 
 type Props = {
   children: ReactNode;

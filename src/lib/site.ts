@@ -1,3 +1,4 @@
+import { navItems } from "@/data/nav";
 import { profile, socials } from "@/data/profile";
 
 export const SITE_URL =
@@ -9,17 +10,23 @@ export const SITE_URL =
  */
 export const SITE_CANONICAL = `${SITE_URL}/`;
 
+/** Builds an absolute, trailing-slash-correct URL for any internal route. */
+export function canonicalFor(path: string): string {
+  const normalised = path === "/" ? "/" : `${path.replace(/\/$/, "")}/`;
+  return `${SITE_URL}${normalised}`;
+}
+
 export const siteConfig = {
   url: SITE_URL,
-  name: `${profile.displayName} | AI & Machine Learning Engineer`,
+  name: `${profile.displayName} | AI & Machine Learning Student`,
   shortName: profile.displayName,
-  title: "Siddharth | AI & Machine Learning Engineer",
+  title: "Siddharth | AI & Machine Learning Student",
   description:
-    "Portfolio of Siddharth P — AI & Machine Learning student, software developer and AI automation enthusiast. Engineering Intelligence. Building the Future.",
+    "Portfolio of Siddharth P — AI & Machine Learning student, software developer and AI automation enthusiast. Beyond The Code.",
   keywords: [
     "Siddharth",
     "Siddharth P",
-    "AI Engineer",
+    "AI Student",
     "Machine Learning",
     "Artificial Intelligence",
     "AI & ML Student",
@@ -34,3 +41,6 @@ export const siteConfig = {
   location: profile.location,
   socials,
 } as const;
+
+/** Every exported route, used by the sitemap and the 404 suggestions. */
+export const siteRoutes = navItems.map((item) => item.href);

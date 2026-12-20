@@ -25,7 +25,7 @@ export function ParticleField({
   count,
   bounds = [3, 11],
   size = 0.05,
-  color = "#8fc6ff",
+  color = "#F8D77A",
   opacity = 0.75,
   flatten = 0.6,
   speed = 0.02,

@@ -1,9 +1,9 @@
 import type { SVGProps } from "react";
 
 /**
- * Lucide dropped brand icons in v1, so the three social marks are hand-rolled
- * here. They share the same 24×24 grid and stroke/fill conventions as the rest
- * of the icon set.
+ * Lucide dropped brand icons in v1, so the social marks are hand-rolled here.
+ * They share the same 24×24 grid and stroke/fill conventions as the rest of
+ * the icon set.
  */
 
 const base = {
@@ -69,9 +69,35 @@ export function LeetCodeMark({
   );
 }
 
+export function InstagramMark({
+  className,
+  ...props
+}: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...base}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+      role="img"
+      aria-label="Instagram"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5.2" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.2" cy="6.8" r="1.05" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export const brandIcons = {
   github: GithubMark,
   linkedin: LinkedinMark,
+  instagram: InstagramMark,
   leetcode: LeetCodeMark,
 } as const;
 

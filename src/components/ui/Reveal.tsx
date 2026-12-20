@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, type ElementType, type ReactNode } from "react";
 
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { cn, useReducedMotion } from "@/lib/utils";
+import { useReducedMotion } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
