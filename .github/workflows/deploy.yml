@@ -1,0 +1,89 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# GITHUB_TOKEN needs these to publish to Pages via OIDC.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; queued runs are kept rather than cancelled so
+# that a push is never silently skipped.
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static export
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Reads the Pages configuration and exposes the project's base path, so
+      # the same workflow works whether the site lives at /<repo> or at the
+      # domain root. `enablement: true` turns Pages on if it is not set up yet.
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url || 'https://siddharth2006x.github.io/Testing' }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path || '/Testing' }}
+          # Optional: set a repository variable of the same name to enable the
+          # contact form. Left unset, the form reports honestly that no
+          # delivery service is connected.
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}
+        run: npm run build
+
+      # Keeps GitHub Pages from running Jekyll over the output, which would
+      # drop the /_next directory.
+      - name: Add .nojekyll
+        run: touch out/.nojekyll
+
+      # Next emits the generated Open Graph card as an extension-less file, and
+      # GitHub Pages serves unknown extensions as application/octet-stream —
+      # which social crawlers refuse. Ship an identically-named .png copy and
+      # point the metadata at it.
+      - name: Give the Open Graph card a real image extension
+        run: |
+          if [ -f out/opengraph-image ]; then
+            cp out/opengraph-image out/opengraph-image.png
+            sed -i 's#opengraph-image[?]#opengraph-image.png?#' out/index.html
+          fi
+          # Directory-style 404 handling: GitHub Pages uses 404.html at the root.
+          test -f out/404.html && echo "404.html present"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
