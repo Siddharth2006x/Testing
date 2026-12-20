@@ -9,18 +9,30 @@ const BOOT_LINES = [
   "ready",
 ];
 
+const WORDMARK = "SIDDHARTH";
+
 /**
- * Short cinematic boot overlay. It always resolves — a hard timeout guarantees
- * the page is never left behind the loader, even if something goes wrong.
+ * Short cinematic boot overlay: the monogram resolves, the wordmark reveals
+ * letter by letter, then the whole layer dissolves into the homepage.
+ *
+ * It always resolves — a hard timeout guarantees the page is never left behind
+ * the loader, even if something goes wrong.
  */
 export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0);
   const [hidden, setHidden] = useState(false);
+  const [revealed, setRevealed] = useState(false);
   const completed = useRef(false);
+
+  // Kick the reveal on the first painted frame so the transitions run.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setRevealed(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1250;
+    const duration = 1300;
     let frame = 0;
 
     const finish = () => {
@@ -38,7 +50,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
       if (ratio < 1) {
         frame = requestAnimationFrame(tick);
       } else {
-        window.setTimeout(finish, 320);
+        window.setTimeout(finish, 340);
       }
     };
 
@@ -71,7 +83,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-void transition-opacity duration-700"
+      className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-void transition-opacity duration-700 ease-out"
       style={{
         opacity: hidden ? 0 : 1,
         pointerEvents: hidden ? "none" : "auto",
@@ -79,16 +91,57 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
         transitionDelay: hidden ? "120ms" : "0ms",
       }}
     >
-      <div className="flex w-[min(22rem,80vw)] flex-col items-center gap-6">
-        <div className="relative flex size-24 items-center justify-center">
-          <span className="absolute inset-0 rounded-full border border-cyan/25" />
-          <span className="absolute inset-0 animate-spin-slow rounded-full border-t-2 border-cyan/70" />
-          <span className="animate-pulse-glow absolute inset-4 rounded-full bg-electric/30 blur-xl" />
-          <span className="font-display text-xl font-semibold tracking-[0.2em] text-gradient">
-            AI
+      {/* Light behind the glass */}
+      <div
+        aria-hidden
+        className="aurora pointer-events-none absolute inset-0 opacity-60 blur-[60px]"
+      />
+
+      <div
+        className="relative flex w-[min(24rem,82vw)] flex-col items-center gap-7 transition-all duration-700 ease-out"
+        style={{
+          opacity: revealed ? 1 : 0,
+          transform: revealed ? "translateY(0) scale(1)" : "translateY(10px) scale(0.98)",
+        }}
+      >
+        {/* Monogram */}
+        <div className="relative grid size-24 place-items-center">
+          <span className="absolute inset-0 rounded-full border border-white/12" />
+          <span className="animate-spin-slow absolute inset-0 rounded-full border-t-2 border-cyan/70" />
+          <span className="animate-pulse-glow absolute inset-3 rounded-full bg-electric/35 blur-xl" />
+          <span
+            className="glass-strong grid size-16 place-items-center rounded-3xl transition-all duration-700 ease-out"
+            style={{
+              opacity: revealed ? 1 : 0,
+              transform: revealed ? "scale(1)" : "scale(0.84)",
+              filter: revealed ? "blur(0px)" : "blur(6px)",
+            }}
+          >
+            <span className="font-display text-gradient text-xl font-bold">S</span>
           </span>
         </div>
 
+        {/* Wordmark reveal */}
+        <span
+          aria-hidden
+          className="font-display flex text-[0.82rem] font-semibold tracking-[0.5em] text-white uppercase"
+        >
+          {WORDMARK.split("").map((letter, index) => (
+            <span
+              key={`${letter}-${index}`}
+              className="transition-all duration-500 ease-out"
+              style={{
+                opacity: revealed ? 1 : 0,
+                transform: revealed ? "translateY(0)" : "translateY(8px)",
+                transitionDelay: `${140 + index * 45}ms`,
+              }}
+            >
+              {letter}
+            </span>
+          ))}
+        </span>
+
+        {/* Progress */}
         <div className="w-full space-y-2.5">
           <div className="flex items-center justify-between font-mono text-[0.65rem] tracking-[0.22em] text-muted uppercase">
             <span>{BOOT_LINES[lineIndex]}</span>

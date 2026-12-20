@@ -20,7 +20,7 @@ export function SceneLights({
 }) {
   const resolution = quality === "high" ? 256 : quality === "medium" ? 128 : 64;
 
-  const key = tone === "cyan" ? "#38e1ff" : tone === "violet" ? "#7c8cff" : "#3b82f6";
+  const key = tone === "cyan" ? "#38e1ff" : tone === "violet" ? "#8b7cff" : "#3b82f6";
 
   return (
     <>

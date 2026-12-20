@@ -26,7 +26,7 @@ const NOT_CONNECTED_MESSAGE =
 const initialValues = { name: "", email: "", subject: "", message: "", company: "" };
 
 const inputClass =
-  "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[0.9rem] text-white placeholder:text-muted/55 transition-colors duration-300 focus:border-cyan/50 focus:bg-white/[0.05] focus:outline-none";
+  "glass-input w-full rounded-2xl px-4 py-3 text-[0.9rem] text-white placeholder:text-muted/55 focus:outline-none";
 
 export function Contact() {
   const formId = useId();

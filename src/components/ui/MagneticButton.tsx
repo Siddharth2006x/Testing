@@ -5,7 +5,7 @@ import { useCallback, useRef, type MouseEvent, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { cn, prefersReducedMotion } from "@/lib/utils";
 
-type Variant = "primary" | "outline" | "ghost";
+type Variant = "primary" | "glass" | "ghost";
 
 type Props = {
   children: ReactNode;
@@ -24,18 +24,33 @@ type Props = {
   strength?: number;
 };
 
+/**
+ * Buttons are pieces of glass too: a translucent body, a specular highlight
+ * along the lit edge, an inner shadow for thickness and a slow sheen sweep.
+ */
 const variants: Record<Variant, string> = {
-  primary:
-    "text-white border border-electric/55 bg-linear-to-r from-electric/85 via-electric/70 to-cyan/60 shadow-[0_18px_45px_-20px_rgba(47,123,255,0.95)] hover:border-cyan/70 hover:shadow-[0_22px_60px_-18px_rgba(56,225,255,0.8)]",
-  outline:
-    "text-white/90 border border-white/12 bg-white/[0.045] backdrop-blur-md hover:border-cyan/45 hover:text-white hover:bg-white/[0.075]",
-  ghost:
-    "text-muted border border-transparent hover:text-white hover:border-white/10 hover:bg-white/[0.04]",
+  primary: cn(
+    "sheen-sweep text-white",
+    "border border-white/25",
+    "bg-[linear-gradient(142deg,rgba(72,146,255,0.92)_0%,rgba(47,123,255,0.82)_42%,rgba(56,225,255,0.62)_100%)]",
+    "backdrop-blur-xl",
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.48),inset_0_-10px_22px_-12px_rgba(2,16,48,0.9),0_18px_46px_-18px_rgba(47,123,255,0.9)]",
+    "hover:border-white/40",
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.58),inset_0_-10px_22px_-12px_rgba(2,16,48,0.85),0_24px_64px_-18px_rgba(56,225,255,0.75)]",
+  ),
+  glass: cn(
+    "glass glass-hover text-white/92",
+    "hover:text-white",
+  ),
+  ghost: cn(
+    "text-muted border border-transparent",
+    "hover:text-white hover:border-white/12 hover:bg-white/[0.05]",
+  ),
 };
 
 const sizes = {
   md: "h-11 px-5 text-[0.86rem] gap-2",
-  lg: "h-12 px-6 text-[0.92rem] gap-2.5 sm:h-[3.35rem] sm:px-7",
+  lg: "h-12 px-6 text-[0.92rem] gap-2.5 sm:h-[3.4rem] sm:px-7",
 };
 
 const iconSizes = {
@@ -63,16 +78,26 @@ export function MagneticButton({
   strength = 7,
 }: Props) {
   const contentRef = useRef<HTMLSpanElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
 
   const handleMove = useCallback(
     (event: MouseEvent<HTMLElement>) => {
       const node = contentRef.current;
       if (!node || strength === 0 || prefersReducedMotion()) return;
+
       const rect = event.currentTarget.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+
       node.style.transition = "transform 160ms ease-out";
-      node.style.transform = `translate3d(${x * strength * 2}px, ${y * strength}px, 0)`;
+      node.style.transform = `translate3d(${px * strength * 2}px, ${py * strength}px, 0)`;
+
+      // Light travels across the glass as the pointer moves.
+      rootRef.current?.style.setProperty("--sheen-x", `${(px + 0.5) * 100}%`);
+      rootRef.current?.style.setProperty(
+        "--sheen-y",
+        `${(py + 0.5) * 100}%`,
+      );
     },
     [strength],
   );
@@ -103,7 +128,9 @@ export function MagneticButton({
   );
 
   const sharedClass = cn(
-    "group/btn relative inline-flex items-center justify-center overflow-hidden rounded-full font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-300 will-change-transform",
+    "group/btn relative inline-flex items-center justify-center overflow-hidden rounded-full font-medium",
+    "transition-[border-color,color,box-shadow,transform] duration-300 will-change-transform",
+    "hover:-translate-y-0.5 active:translate-y-0",
     sizes[size],
     variants[variant],
     disabled && "pointer-events-none opacity-50",
@@ -123,6 +150,7 @@ export function MagneticButton({
   if (href) {
     return (
       <a
+        ref={rootRef as React.RefObject<HTMLAnchorElement>}
         href={href}
         aria-label={ariaLabel}
         onMouseMove={handleMove}
@@ -139,6 +167,7 @@ export function MagneticButton({
 
   return (
     <button
+      ref={rootRef as React.RefObject<HTMLButtonElement>}
       type={type}
       aria-label={ariaLabel}
       disabled={disabled}

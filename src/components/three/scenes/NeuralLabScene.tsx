@@ -6,6 +6,7 @@ import * as THREE from "three";
 
 import { CanvasFrame } from "@/components/three/CanvasFrame";
 import { mulberry32 } from "@/components/three/lib/random";
+import { NeuralBrain } from "@/components/three/objects/NeuralBrain";
 import { ParticleField } from "@/components/three/objects/ParticleField";
 import { SceneLights } from "@/components/three/objects/SceneLights";
 import { labAreas } from "@/data/aiLab";
@@ -89,7 +90,6 @@ function LabNetwork({
   onHover: (id: string | null) => void;
 }) {
   const group = useRef<THREE.Group>(null);
-  const core = useRef<THREE.Mesh>(null);
   const nodes = useMemo(buildNodes, []);
   const segments = quality === "low" ? 16 : quality === "medium" ? 24 : 32;
 
@@ -103,44 +103,12 @@ function LabNetwork({
         Math.min(dt * 2, 1),
       );
     }
-    if (core.current) {
-      core.current.rotation.y -= dt * 0.4;
-      core.current.rotation.x += dt * 0.22;
-    }
   });
 
   return (
     <group ref={group}>
-      {/* Central core */}
-      <mesh ref={core}>
-        <icosahedronGeometry args={[0.42, 1]} />
-        <meshBasicMaterial
-          color="#7fd4ff"
-          wireframe
-          transparent
-          opacity={0.7}
-          toneMapped={false}
-        />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[0.2, segments, segments]} />
-        <meshStandardMaterial
-          color="#dff2ff"
-          emissive="#38e1ff"
-          emissiveIntensity={2.6}
-          toneMapped={false}
-        />
-      </mesh>
-      <sprite scale={[2.4, 2.4, 1]}>
-        <spriteMaterial
-          color="#2f7bff"
-          transparent
-          opacity={0.28}
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          toneMapped={false}
-        />
-      </sprite>
+      {/* Central core — a procedural neural brain */}
+      <NeuralBrain quality={quality} />
 
       {/* Cluster nodes */}
       {nodes.map((node) => {

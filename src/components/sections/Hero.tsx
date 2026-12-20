@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useLayoutEffect, useRef } from "react";
 
 import { useIntro } from "@/components/providers/AppProviders";
+import { GlassCard } from "@/components/ui/GlassCard";
 import { Icon } from "@/components/ui/Icon";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { profile } from "@/data/profile";
@@ -156,7 +157,7 @@ export function Hero() {
             </MagneticButton>
             <MagneticButton
               href={profile.hero.secondaryCta.href}
-              variant="outline"
+              variant="glass"
               size="lg"
               icon="send"
               iconPosition="left"
@@ -172,7 +173,7 @@ export function Hero() {
           data-hero
           className="mt-14 grid gap-4 sm:grid-cols-2 lg:max-w-[44rem]"
         >
-          <div className="glass flex items-center gap-4 rounded-3xl p-5">
+          <GlassCard interactive className="flex items-center gap-4 p-5">
             <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan/25 bg-linear-to-br from-electric/30 via-electric/10 to-cyan/20">
               <span className="absolute inset-0 animate-pulse-glow rounded-2xl bg-electric/25 blur-lg" />
               <Icon name="graduation" className="relative size-6 text-cyan" />
@@ -183,9 +184,9 @@ export function Hero() {
               </p>
               <p className="text-[0.82rem] text-muted">Engineering Student</p>
             </div>
-          </div>
+          </GlassCard>
 
-          <div className="glass rounded-3xl p-5">
+          <GlassCard interactive className="p-5">
             <p className="flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.22em] text-cyan uppercase">
               <Icon name="sparkles" className="size-3.5" />
               Passion For
@@ -201,7 +202,7 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-          </div>
+          </GlassCard>
         </div>
       </div>
 

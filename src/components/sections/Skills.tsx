@@ -26,9 +26,9 @@ const accentStyles: Record<
     orb: "bg-mint/40",
   },
   violet: {
-    icon: "border-[#7c8cff]/30 bg-[#7c8cff]/12 text-[#b3bcff]",
-    chip: "border-[#7c8cff]/20 bg-[#7c8cff]/[0.07] hover:border-[#7c8cff]/50 hover:text-white",
-    orb: "bg-[#7c8cff]/40",
+    icon: "border-violet/30 bg-violet/12 text-violet-soft",
+    chip: "border-violet/20 bg-violet/[0.07] hover:border-violet/50 hover:text-white",
+    orb: "bg-violet/40",
   },
 };
 

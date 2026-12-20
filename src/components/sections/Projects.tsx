@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 const statusStyles: Record<ProjectStatus, string> = {
   "Live Project": "border-mint/40 bg-mint/10 text-mint",
   "In Development": "border-electric/40 bg-electric/12 text-electric-soft",
-  "Concept / Development": "border-[#7c8cff]/40 bg-[#7c8cff]/12 text-[#b3bcff]",
+  "Concept / Development": "border-violet/40 bg-violet/12 text-violet-soft",
 };
 
 /** Accent used by the generated placeholder so each category reads differently. */
@@ -27,7 +27,7 @@ const categoryGlow: Record<ProjectCategory, string> = {
   "ai-ml": "rgba(47,123,255,0.30)",
   software: "rgba(79,240,208,0.22)",
   web: "rgba(56,225,255,0.28)",
-  automation: "rgba(124,140,255,0.28)",
+  automation: "rgba(139,124,255,0.28)",
 };
 
 function ConceptVisual({ project }: { project: Project }) {

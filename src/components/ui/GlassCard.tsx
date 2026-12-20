@@ -5,13 +5,20 @@ import { cn } from "@/lib/utils";
 type GlassCardProps = {
   children: ReactNode;
   className?: string;
-  /** Stronger surface + border, for primary panels. */
+  /** Denser surface for primary panels; softer for secondary content. */
   variant?: "soft" | "strong";
-  /** Adds the cyan hover border/glow transition. */
+  /** Lifts and lights up under the pointer. */
   interactive?: boolean;
   as?: "div" | "article" | "li" | "section";
 };
 
+/**
+ * The canonical Liquid Glass panel.
+ *
+ * The material itself (translucent body, backdrop blur, specular edge and
+ * refractive rim) lives in `globals.css` so it applies to every glass surface;
+ * this component is the composable wrapper that picks the right variants.
+ */
 export function GlassCard({
   children,
   className,
@@ -28,11 +35,6 @@ export function GlassCard({
         className,
       )}
     >
-      {/* top hairline highlight */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-cyan/50 to-transparent opacity-70"
-      />
       {children}
     </Tag>
   );

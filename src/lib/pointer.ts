@@ -5,6 +5,10 @@
  * events. The hero canvas sits underneath DOM glass panels, so we track the
  * pointer on `window` instead and let both the DOM overlays and the 3D scenes
  * read the same normalised values.
+ *
+ * The same listener also drives the specular lighting on every glass surface:
+ * it writes `--sheen-x` / `--sheen-y` on the pane under the cursor so the
+ * highlight follows the pointer without a React render.
  */
 
 export type PointerState = {
@@ -24,17 +28,64 @@ export const pointer: PointerState = {
   progress: 0,
 };
 
-const state = { attached: false, cleanup: () => {} };
+const GLASS_SELECTOR = ".glass, .glass-strong, .glass-nav";
 
-function handlePointer(event: PointerEvent) {
-  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -((event.clientY / window.innerHeight) * 2 - 1);
-}
+const state = {
+  attached: false,
+  cleanup: () => {},
+  rafId: 0,
+  pending: null as PointerEvent | null,
+  lit: null as HTMLElement | null,
+};
 
 function handleScroll() {
   pointer.scrollY = window.scrollY;
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   pointer.progress = scrollable > 0 ? Math.min(pointer.scrollY / scrollable, 1) : 0;
+}
+
+/**
+ * Throttled to one frame: moving the highlight is a paint-only change, but
+ * reading a bounding rect on every raw event could still thrash layout.
+ */
+function applySheen() {
+  state.rafId = 0;
+  const event = state.pending;
+  if (!event) return;
+
+  const target = event.target as Element | null;
+  const pane = (target?.closest?.(GLASS_SELECTOR) ?? null) as HTMLElement | null;
+
+  if (pane !== state.lit) {
+    if (state.lit) {
+      state.lit.style.removeProperty("--sheen-x");
+      state.lit.style.removeProperty("--sheen-y");
+    }
+    state.lit = pane;
+  }
+
+  if (!pane) return;
+
+  const rect = pane.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  pane.style.setProperty(
+    "--sheen-x",
+    `${((event.clientX - rect.left) / rect.width) * 100}%`,
+  );
+  pane.style.setProperty(
+    "--sheen-y",
+    `${((event.clientY - rect.top) / rect.height) * 100}%`,
+  );
+}
+
+function handlePointer(event: PointerEvent) {
+  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -((event.clientY / window.innerHeight) * 2 - 1);
+
+  if (event.pointerType === "touch") return;
+  state.pending = event;
+  if (!state.rafId) state.rafId = requestAnimationFrame(applySheen);
 }
 
 export function attachPointerTracking(): () => void {
@@ -50,6 +101,14 @@ export function attachPointerTracking(): () => void {
 
   state.cleanup = () => {
     state.attached = false;
+    if (state.rafId) cancelAnimationFrame(state.rafId);
+    state.rafId = 0;
+    state.pending = null;
+    if (state.lit) {
+      state.lit.style.removeProperty("--sheen-x");
+      state.lit.style.removeProperty("--sheen-y");
+      state.lit = null;
+    }
     window.removeEventListener("pointermove", handlePointer);
     window.removeEventListener("scroll", handleScroll);
     window.removeEventListener("resize", handleScroll);

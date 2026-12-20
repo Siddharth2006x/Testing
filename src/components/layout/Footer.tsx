@@ -7,17 +7,16 @@ export function Footer() {
   const year = 2026;
 
   return (
-    <footer className="relative mt-10 border-t border-white/8">
-      <div
-        aria-hidden
-        className="hairline absolute inset-x-0 top-0 h-px"
-      />
-      <div className="mx-auto w-full max-w-[80rem] px-5 py-14 sm:px-8">
+    <footer className="relative mt-16 px-4 pb-8 sm:px-6 sm:pb-10">
+      <div className="glass-strong mx-auto w-full max-w-[82rem] overflow-hidden rounded-[2rem] p-7 sm:rounded-[2.5rem] sm:p-10">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-9 place-items-center rounded-xl border border-cyan/30 bg-linear-to-br from-electric/45 via-electric/20 to-cyan/25 font-display text-[0.95rem] font-bold text-white">
-                S
+              <span className="relative grid size-10 place-items-center overflow-hidden rounded-2xl border border-white/18 bg-linear-to-br from-electric/55 via-electric/22 to-cyan/32 shadow-[inset_0_1px_0_rgba(255,255,255,0.32)]">
+                <span className="absolute inset-0 rounded-2xl bg-electric/35 blur-md" />
+                <span className="font-display relative text-[0.95rem] font-bold text-white">
+                  S
+                </span>
               </span>
               <span className="font-display text-[0.82rem] font-semibold tracking-[0.3em] text-white uppercase">
                 {profile.fullName}
@@ -87,7 +86,7 @@ export function Footer() {
           <p className="text-[0.75rem] text-muted/70">{footer.note}</p>
           <a
             href="#home"
-            className="group inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-[0.75rem] text-muted transition-colors duration-300 hover:border-cyan/40 hover:text-white"
+            className="glass glass-hover group inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-2 text-[0.75rem] text-muted hover:text-white"
           >
             <Icon
               name="arrowDown"

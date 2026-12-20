@@ -1,24 +1,32 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- * Design tokens
+ * Design tokens — "Liquid Glass" palette
+ *
+ * Deep midnight black and dark navy carry the depth; electric cyan, ice
+ * blue and a restrained violet provide the light that the glass refracts.
  * ------------------------------------------------------------------ */
 @theme {
-  --color-void: #02040b;
-  --color-abyss: #04070f;
-  --color-navy: #071022;
-  --color-deep: #0a1730;
-  --color-line: #16294c;
+  --color-void: #01030a;
+  --color-abyss: #03060f;
+  --color-navy: #071021;
+  --color-deep: #0b1730;
+  --color-line: #172c50;
 
   --color-electric: #2f7bff;
   --color-electric-soft: #79aeff;
   --color-cyan: #38e1ff;
+  --color-ice: #b6dcff;
   --color-mint: #4ff0d0;
+  --color-violet: #8b7cff;
+  --color-violet-soft: #c3bdff;
 
-  --color-muted: #8ea6c8;
-  --color-fg: #e9f2ff;
+  --color-muted: #93a9cb;
+  --color-fg: #eef4ff;
 
   --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+  --radius-6xl: 3rem;
 }
 
 @theme inline {
@@ -34,10 +42,15 @@
   :root {
     color-scheme: dark;
     --nav-height: 4.75rem;
+
+    /* Pointer-driven lighting coordinates consumed by the glass surfaces.
+       They rest just above the top edge until a pointer moves across. */
+    --sheen-x: 50%;
+    --sheen-y: -10%;
   }
 
   * {
-    border-color: color-mix(in oklab, var(--color-line) 60%, transparent);
+    border-color: color-mix(in oklab, var(--color-line) 55%, transparent);
   }
 
   html {
@@ -53,6 +66,7 @@
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    font-synthesis-weight: none;
   }
 
   h1,
@@ -60,7 +74,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
   }
 
   /* Scroll-reveal initial state. Restored by GSAP, by the reduced-motion
@@ -70,28 +85,28 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-electric) 45%, transparent);
+    background: color-mix(in oklab, var(--color-electric) 48%, transparent);
     color: #fff;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-cyan);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
-  /* Scrollbar */
+  /* Scrollbar — a thin luminous rail rather than a chrome bar. */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-abyss);
+    background: var(--color-void);
   }
   ::-webkit-scrollbar-thumb {
     background: linear-gradient(var(--color-electric), var(--color-cyan));
     border-radius: 999px;
-    border: 2px solid var(--color-abyss);
+    border: 3px solid var(--color-void);
   }
 
   /* Native smooth scroll only when Lenis is not running */
@@ -125,61 +140,222 @@ html.lenis body {
 }
 
 /* ------------------------------------------------------------------ *
- * Components
+ * Liquid Glass material
+ *
+ * A real glass surface is built from four things, not one blur:
+ *   1. a translucent body with a slight vertical gradient
+ *   2. a backdrop blur that picks up whatever sits behind it
+ *   3. a specular highlight on the lit edge (top) and a pointer sheen
+ *   4. a refractive 1px rim that catches coloured light at the corners
  * ------------------------------------------------------------------ */
 @layer components {
+  /* Shared foundation for every glass surface. */
+  .glass,
+  .glass-strong,
+  .glass-nav {
+    position: relative;
+    isolation: isolate;
+  }
+
   .glass {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.055) 0%,
-      rgba(255, 255, 255, 0.018) 45%,
-      rgba(10, 23, 48, 0.32) 100%
-    );
-    backdrop-filter: blur(18px) saturate(130%);
-    -webkit-backdrop-filter: blur(18px) saturate(130%);
-    border: 1px solid rgba(121, 174, 255, 0.14);
+    background:
+      linear-gradient(
+        158deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.028) 36%,
+        rgba(9, 20, 42, 0.26) 100%
+      );
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid rgba(150, 192, 255, 0.12);
     box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
-      0 24px 60px -34px rgba(0, 0, 0, 0.9);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.13),
+      inset 0 -1px 0 0 rgba(4, 10, 24, 0.5),
+      inset 0 0 44px -20px rgba(126, 176, 255, 0.32),
+      0 28px 70px -40px rgba(0, 0, 0, 0.95),
+      0 3px 12px -8px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Specular lighting: a static highlight along the lit top edge plus a
+     pointer-following sheen that brightens as the cursor crosses the pane. */
+  .glass::before,
+  .glass-strong::before,
+  .glass-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        460px circle at var(--sheen-x) var(--sheen-y),
+        rgba(172, 212, 255, 0.2),
+        transparent 62%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0) 15%
+      );
+    opacity: 0.5;
+    transition: opacity 0.55s ease;
+    /* Negative z-index keeps the lighting behind the panel's content while
+       still painting above the panel's own background. */
+    z-index: -1;
+  }
+
+  /* Refractive rim — a gradient hairline that reads as the polished edge. */
+  .glass::after,
+  .glass-strong::after,
+  .glass-nav::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(132, 186, 255, 0.16) 24%,
+      rgba(255, 255, 255, 0.02) 52%,
+      rgba(139, 124, 255, 0.26) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.85;
+    z-index: -1;
   }
 
   .glass-strong {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.09) 0%,
-      rgba(9, 20, 42, 0.72) 100%
-    );
-    backdrop-filter: blur(26px) saturate(140%);
-    -webkit-backdrop-filter: blur(26px) saturate(140%);
-    border: 1px solid rgba(121, 174, 255, 0.2);
+    background:
+      linear-gradient(
+        158deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(11, 23, 48, 0.62) 58%,
+        rgba(7, 15, 32, 0.78) 100%
+      );
+    backdrop-filter: blur(34px) saturate(165%);
+    -webkit-backdrop-filter: blur(34px) saturate(165%);
+    border: 1px solid rgba(158, 198, 255, 0.19);
     box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
-      0 30px 70px -40px rgba(0, 0, 0, 1);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 0 rgba(4, 10, 24, 0.6),
+      inset 0 0 60px -26px rgba(126, 176, 255, 0.4),
+      0 34px 90px -44px rgba(0, 0, 0, 1);
   }
 
+  /* Navigation glass: denser so labels stay crisp over moving content. */
+  .glass-nav {
+    background:
+      linear-gradient(
+        158deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(10, 22, 46, 0.6) 60%,
+        rgba(6, 13, 28, 0.74) 100%
+      );
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+    border: 1px solid rgba(158, 198, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+      0 30px 80px -42px rgba(0, 0, 0, 1);
+  }
+
+  /* Form controls carved into the glass. */
+  .glass-input {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(8, 17, 36, 0.4) 100%
+    );
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(150, 192, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+      inset 0 12px 26px -22px rgba(0, 0, 0, 0.9);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .glass-input:hover {
+    border-color: rgba(150, 192, 255, 0.24);
+  }
+  .glass-input:focus {
+    outline: none;
+    border-color: rgba(56, 225, 255, 0.5);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 3px rgba(56, 225, 255, 0.12);
+  }
+
+  /* Interactive glass — lifts and lights up under the pointer. */
   .glass-hover {
     transition:
-      border-color 0.4s ease,
-      box-shadow 0.4s ease,
-      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 0.45s ease,
+      box-shadow 0.45s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .glass-hover::before {
+    opacity: 0.5;
   }
   .glass-hover:hover {
-    border-color: rgba(56, 225, 255, 0.42);
+    border-color: rgba(56, 225, 255, 0.36);
     box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.09) inset,
-      0 0 0 1px rgba(56, 225, 255, 0.08),
-      0 34px 80px -40px rgba(47, 123, 255, 0.65);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+      inset 0 0 60px -22px rgba(56, 225, 255, 0.36),
+      0 0 0 1px rgba(56, 225, 255, 0.1),
+      0 38px 90px -42px rgba(47, 123, 255, 0.6);
+  }
+  .glass-hover:hover::before {
+    opacity: 1;
+  }
+
+  /* Sheen band that sweeps across a surface on hover. It occupies `::after`,
+     so it is for solid and gradient surfaces — a `.glass` pane needs that
+     pseudo-element for its refractive rim. */
+  .sheen-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen-sweep::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.14),
+      transparent
+    );
+    transform: skewX(-14deg);
+    transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheen-sweep:hover::after {
+    left: 120%;
   }
 
   .text-gradient {
-    background: linear-gradient(96deg, #ffffff 0%, #a8c8ff 42%, #38e1ff 100%);
+    background: linear-gradient(96deg, #ffffff 0%, #bcd6ff 40%, #7fe4ff 78%, #b7a9ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .text-gradient-soft {
-    background: linear-gradient(96deg, #79aeff 0%, #38e1ff 100%);
+    background: linear-gradient(96deg, #8fbaff 0%, #38e1ff 62%, #a99dff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -189,8 +365,8 @@ html.lenis body {
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(56, 225, 255, 0.55),
-      rgba(47, 123, 255, 0.25),
+      rgba(56, 225, 255, 0.5),
+      rgba(47, 123, 255, 0.24),
       transparent
     );
   }
@@ -201,6 +377,27 @@ html.lenis body {
       transparent 1px
     );
     background-size: 26px 26px;
+  }
+
+  /* Aurora ribbons that drift behind the whole experience. */
+  .aurora {
+    background:
+      radial-gradient(
+        46% 38% at 18% 22%,
+        rgba(47, 123, 255, 0.32),
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 34% at 82% 14%,
+        rgba(56, 225, 255, 0.22),
+        transparent 72%
+      ),
+      radial-gradient(
+        52% 44% at 62% 88%,
+        rgba(139, 124, 255, 0.2),
+        transparent 74%
+      );
+    animation: aurora 22s ease-in-out infinite;
   }
 }
 
@@ -223,8 +420,17 @@ html.lenis body {
   .animate-spin-slow {
     animation: spin 26s linear infinite;
   }
+  .animate-spin-slower {
+    animation: spin 44s linear infinite;
+  }
   .animate-marquee {
     animation: marquee 38s linear infinite;
+  }
+  .animate-aurora {
+    animation: aurora 22s ease-in-out infinite;
+  }
+  .animate-shimmer {
+    animation: shimmer 3.4s ease-in-out infinite;
   }
 }
 
@@ -276,13 +482,45 @@ html.lenis body {
   }
 }
 
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-8%);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateX(8%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-slower,
   .animate-pulse-glow,
   .animate-scan,
   .animate-spin-slow,
-  .animate-marquee {
+  .animate-spin-slower,
+  .animate-marquee,
+  .animate-aurora,
+  .animate-shimmer,
+  .aurora {
     animation: none !important;
+  }
+
+  .sheen-sweep::after {
+    display: none;
   }
 }
